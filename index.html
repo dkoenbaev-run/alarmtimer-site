@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Alarm Timer!</title>
+  <meta name="description" content="Alarm Timer is installed. Pin it to your toolbar and learn how to use the timer, alarm clock, and stopwatch.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Welcome to Alarm Timer!">
+  <meta property="og:description" content="Pin Alarm Timer to your toolbar and start your first timer.">
+  <meta property="og:image" content="img/icon-128.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="img/icon-128.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
+  <link rel="apple-touch-icon" href="img/icon-128.png">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Language before the first paint: Russian when Chrome's language is Russian ("?lang=ru|en" overrides).
+       Elements with data-lang="en|ru" are shown only for their language (styles.css). -->
+  <script>
+    (function () {
+      var asked = new URLSearchParams(location.search).get("lang");
+      var lang = asked || (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+      if (/^ru\b/i.test(lang)) {
+        document.documentElement.lang = "ru";
+        document.title = "Таймер-будильник установлен!";
+      }
+    })();
+  </script>
+</head>
+<!-- data-mode: "pin" (extension hidden in the puzzle menu) or "usage" (already pinned). -->
+<body data-mode="pin">
+  <main class="page">
+
+    <!-- Mode 1: the extension is NOT pinned — show how to pin it. -->
+    <section class="mode mode-pin" aria-labelledby="pin-title">
+      <img class="logo" src="img/icon-128.png" width="64" height="64" alt="">
+      <h1 id="pin-title"><span data-lang="en">Alarm Timer is installed!</span><span data-lang="ru">Таймер-будильник установлен!</span></h1>
+      <p class="lead" data-lang="en">Click the Extensions puzzle-piece icon <span class="n">1</span> in the top-right corner of Chrome. Then click the pin icon <span class="n">2</span> next to Alarm Timer:</p>
+      <p class="lead" data-lang="ru">Нажмите на значок расширений в виде пазла <span class="n">1</span> в правом верхнем углу Chrome. Затем нажмите на булавку <span class="n">2</span> рядом с Таймером-будильником:</p>
+      <!-- Both pictures are lazy: the hidden language's copy is never downloaded. -->
+      <figure class="shot">
+        <img data-lang="en" src="img/pin-steps.png" width="2150" height="972" alt="Chrome toolbar: the puzzle-piece icon (1) opens the Extensions menu, and the pin icon (2) next to Alarm Timer keeps it on the toolbar" loading="lazy">
+        <img data-lang="ru" src="img/pin-steps-ru.png" width="2150" height="972" alt="Панель Chrome: значок пазла (1) открывает меню «Расширения», булавка (2) рядом с Таймером-будильником закрепляет его на панели" loading="lazy">
+      </figure>
+      <p class="lead" data-lang="en">Click the Alarm Timer icon <span class="n">3</span> on any page to get started.</p>
+      <p class="lead" data-lang="ru">Нажмите на значок Таймера-будильника <span class="n">3</span> на любой странице, чтобы начать.</p>
+      <figure class="shot">
+        <img data-lang="en" src="img/open-extension.png" width="2150" height="912" alt="The Alarm Timer icon (3), with an 8m badge, pinned to the Chrome toolbar" loading="lazy">
+        <img data-lang="ru" src="img/open-extension-ru.png" width="2150" height="912" alt="Значок Таймера-будильника (3) с отметкой 8m, закреплённый на панели Chrome" loading="lazy">
+      </figure>
+      <p class="switch" data-lang="en">
+        Already pinned? <a href="#usage" data-switch="usage">Learn how to use Alarm Timer.</a>
+      </p>
+      <p class="switch" data-lang="ru">
+        Уже закрепили? <a href="#usage" data-switch="usage">Как пользоваться Таймером-будильником.</a>
+      </p>
+    </section>
+
+    <!-- Mode 2: the extension IS pinned — a short guide to the product. -->
+    <section class="mode mode-usage" aria-labelledby="usage-title">
+      <img class="logo" src="img/icon-128.png" width="64" height="64" alt="">
+      <h1 id="usage-title"><span data-lang="en">Alarm Timer is ready!</span><span data-lang="ru">Таймер-будильник готов!</span></h1>
+      <p class="lead" data-lang="en">It's already on your toolbar. Here's how to get the most out of it.</p>
+      <p class="lead" data-lang="ru">Он уже на панели инструментов. Вот как им пользоваться. Язык окна можно сменить в настройках: шестерёнка → <b>Язык</b>.</p>
+
+      <figure class="shot shot-toolbar">
+        <picture data-lang="en">
+          <source media="(max-width: 720px)" srcset="img/toolbar-click-mobile.png" width="900" height="372">
+          <img src="img/toolbar-click.png" width="2150" height="372" alt="Clicking the Alarm Timer icon, with an 8m badge, on the Chrome toolbar" loading="lazy">
+        </picture>
+        <picture data-lang="ru">
+          <source media="(max-width: 720px)" srcset="img/toolbar-click-mobile-ru.png" width="900" height="372">
+          <img src="img/toolbar-click-ru.png" width="2150" height="372" alt="Нажатие на значок Таймера-будильника с отметкой 8m на панели Chrome" loading="lazy">
+        </picture>
+        <figcaption data-lang="en">Click the Alarm Timer icon on any page to open it. The badge shows how many minutes are left on your next timer.</figcaption>
+        <figcaption data-lang="ru">Нажмите на значок на любой странице, чтобы открыть Таймер-будильник. Отметка на значке показывает, сколько минут осталось до ближайшего таймера.</figcaption>
+      </figure>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-text">
+            <h2><span class="num">1</span><span data-lang="en">Start a timer</span><span data-lang="ru">Запустите таймер</span></h2>
+            <p data-lang="en">Choose a <b>Quick start</b> preset — from 1 minute to 1 hour — or enter your own time and an optional name, then click <b class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Start</b>.</p>
+            <p data-lang="en">Run as many timers as you like, each with its own color. Use <b>+1</b> and <b>+5</b> to add minutes, or <b class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>rename</b> or reset a timer. You can close the pop-up — your timers keep running.</p>
+            <p data-lang="en">For focused work with breaks, click <b>Pomodoro 25 / 5</b>: 25 minutes of focus, then a 5-minute break that starts by itself, and a long break after four sessions.</p>
+            <p data-lang="ru">Выберите готовую кнопку в блоке <b>Быстрый старт</b> — от 1 минуты до 1 часа — или введите своё время и, если нужно, название, затем нажмите <b class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Старт</b>.</p>
+            <p data-lang="ru">Запускайте сколько угодно таймеров, у каждого свой цвет. Кнопки <b>+1</b> и <b>+5</b> добавляют минуты, <b class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>карандаш</b> переименовывает таймер, стрелка сбрасывает его. Окно можно закрыть — таймеры продолжат идти.</p>
+            <p data-lang="ru">Для работы с перерывами нажмите <b>Помодоро 25 / 5</b>: 25 минут фокуса, затем 5 минут перерыва, который начинается сам, а после четырёх сессий — длинный отдых.</p>
+          </div>
+          <figure class="popup"><img data-lang="en" src="img/popup-timer.png" width="720" height="1296" alt="Alarm Timer pop-up with Quick start presets, the custom timer form, and a Tea timer running at 7:42" loading="lazy"><img data-lang="ru" src="img/popup-timer-ru.png" width="720" height="1296" alt="Окно расширения: кнопки быстрого старта, свой таймер и таймер «Чай» на 7:42" loading="lazy"></figure>
+        </li>
+
+        <li class="step">
+          <div class="step-text">
+            <h2><span class="num">2</span><span data-lang="en">Set an alarm</span><span data-lang="ru">Поставьте будильник</span></h2>
+            <p data-lang="en">Open the <b class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>Alarm</b> tab, pick a time and, if you like, the days it should repeat.</p>
+            <p data-lang="en">Each alarm shows when it will go off. Use the switch to turn it on or off, or click <b>Edit</b> to change it.</p>
+            <p data-lang="ru">Откройте вкладку <b class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>Будильник</b>, выберите время и, если нужно, дни повтора.</p>
+            <p data-lang="ru">У каждого будильника видно, когда он зазвонит. Переключатель включает и выключает его, кнопка с карандашом открывает его для изменения.</p>
+          </div>
+          <figure class="popup"><img data-lang="en" src="img/popup-alarm.png" width="720" height="1448" alt="Alarm tab with the time field, repeat days, and Wake up, Lunch, and Gym alarms" loading="lazy"><img data-lang="ru" src="img/popup-alarm-ru.png" width="720" height="1514" alt="Вкладка «Будильник»: поле времени, дни повтора и будильники «Подъём», «Обед» и «Спорт»" loading="lazy"></figure>
+        </li>
+
+        <li class="step">
+          <div class="step-text">
+            <h2><span class="num">3</span><span data-lang="en">When time's up</span><span data-lang="ru">Когда время вышло</span></h2>
+            <p data-lang="en">When a timer ends or an alarm goes off, you'll hear an alert, receive a notification, and see a small pop-up window.</p>
+            <p data-lang="en">Click <b>Stop</b> to dismiss it, <b>Snooze</b> to get a few more minutes, or <b>Restart</b> to run the same timer again.</p>
+            <p data-lang="ru">Когда таймер закончится или сработает будильник, прозвучит сигнал, придёт уведомление и откроется небольшое окно.</p>
+            <p data-lang="ru"><b>Стоп</b> выключает сигнал, <b>Отложить</b> откладывает его на несколько минут, <b>Заново</b> запускает тот же таймер ещё раз.</p>
+          </div>
+          <figure class="popup"><img data-lang="en" src="img/popup-ring.png" width="760" height="674" alt="Time's up window for the Tea timer with Snooze, Restart, and Stop buttons" loading="lazy"><img data-lang="ru" src="img/popup-ring-ru.png" width="760" height="674" alt="Окно «Время вышло» для таймера «Чай» с кнопками «Отложить», «Заново» и «Стоп»" loading="lazy"></figure>
+        </li>
+
+        <li class="step">
+          <div class="step-text">
+            <h2><span class="num">4</span><span data-lang="en">Stopwatch and settings</span><span data-lang="ru">Секундомер и настройки</span></h2>
+            <p data-lang="en">The <b class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>Stopwatch</b> tab counts up and records laps.</p>
+            <p data-lang="en">Click the gear icon to open <b class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</b>, where you can choose the alarm sound and volume, the snooze length, the time format, and a light or dark theme.</p>
+            <p data-lang="ru">Вкладка <b class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>Секундомер</b> считает время вверх и записывает круги (<b>Круг</b>).</p>
+            <p data-lang="ru">Шестерёнка открывает <b class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Настройки</b>: там выбираются звук и громкость сигнала, на сколько откладывать сигнал, формат времени и светлая или тёмная тема.</p>
+          </div>
+          <figure class="popup"><img data-lang="en" src="img/popup-settings.png" width="720" height="1342" alt="Settings: alarm sound, repeat until dismissed, volume, snooze length, time format, and theme" loading="lazy"><img data-lang="ru" src="img/popup-settings-ru.png" width="720" height="1374" alt="Настройки: звук сигнала, повтор до выключения, громкость, отсрочка, формат времени и тема" loading="lazy"></figure>
+        </li>
+      </ol>
+
+      <p class="switch" data-lang="en">
+        Don't see the icon on your toolbar? <a href="#pin" data-switch="pin">Learn how to pin it.</a>
+      </p>
+      <p class="switch" data-lang="ru">
+        Не видите значок на панели? <a href="#pin" data-switch="pin">Как его закрепить.</a>
+      </p>
+    </section>
+
+  </main>
+  <!-- Flaticon free license requires attribution for every icon we use (see store/CREDITS.md). -->
+  <footer class="credits">
+    <p data-lang="en">Icons from Flaticon:
+      <a href="https://www.flaticon.com/free-icon/alarm-clock_9458345" rel="noopener" target="_blank">Alarm Timer icon</a> by
+      <a href="https://www.flaticon.com/authors/anggara" rel="noopener" target="_blank">Anggara</a>,
+      <a href="https://www.flaticon.com/free-icon/clock_10218203" rel="noopener" target="_blank">clock icon</a> by
+      <a href="https://www.flaticon.com/authors/vectors-tank" rel="noopener" target="_blank">Vectors Tank</a>,
+      <a href="https://www.flaticon.com/free-icon/alarm_10504766" rel="noopener" target="_blank">alarm icon</a> by
+      <a href="https://www.flaticon.com/authors/magnific" rel="noopener" target="_blank">Magnific</a>.
+      Interface icons by <a href="https://lucide.dev" rel="noopener" target="_blank">Lucide</a>.</p>
+    <p data-lang="ru">Иконки с Flaticon:
+      <a href="https://www.flaticon.com/free-icon/alarm-clock_9458345" rel="noopener" target="_blank">иконка Таймера-будильника</a>, автор
+      <a href="https://www.flaticon.com/authors/anggara" rel="noopener" target="_blank">Anggara</a>,
+      <a href="https://www.flaticon.com/free-icon/clock_10218203" rel="noopener" target="_blank">иконка часов</a>, автор
+      <a href="https://www.flaticon.com/authors/vectors-tank" rel="noopener" target="_blank">Vectors Tank</a>,
+      <a href="https://www.flaticon.com/free-icon/alarm_10504766" rel="noopener" target="_blank">иконка будильника</a>, автор
+      <a href="https://www.flaticon.com/authors/magnific" rel="noopener" target="_blank">Magnific</a>.
+      Иконки интерфейса — <a href="https://lucide.dev" rel="noopener" target="_blank">Lucide</a>.</p>
+  </footer>
+  <!-- Cookie-free Umami Cloud analytics: counts installs (visits from the extension) and pin events.
+       data-domains keeps local copies and tests from sending data; data-exclude-search drops ?id/?pinned from the URL. -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f88d9aed-8783-4433-aad1-6cf0afb84727"
+          data-domains="alarmtimer.one" data-exclude-search="true"></script>
+  <script src="app.js"></script>
+</body>
+</html>

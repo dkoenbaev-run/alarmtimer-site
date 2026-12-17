@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alarm Timer was removed</title>
+  <meta name="description" content="Tell us why you removed Alarm Timer. One click helps us make it better.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" sizes="128x128" href="../img/icon-128.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../img/icon-48.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<!-- Opened by Chrome right after the extension is removed (chrome.runtime.setUninstallURL).
+     Query: ?v=<extension version>&lang=<Chrome UI language>. The text is English or Russian. -->
+<body>
+  <main class="page bye">
+    <img class="logo" src="../img/icon-128.png" width="64" height="64" alt="">
+    <h1 data-t="title">Alarm Timer was removed</h1>
+    <p class="lead" data-t="lead">Sorry to see you go. Why did you remove it? One click helps us make it better.</p>
+
+    <form class="bye-form" id="bye-form" novalidate>
+      <fieldset class="reasons">
+        <legend class="sr-only" data-t="question">Why did you remove Alarm Timer?</legend>
+        <label class="reason"><input type="radio" name="reason" value="The alarm didn't ring or I didn't hear it"><span data-t="r_sound">The alarm didn't ring or I didn't hear it</span></label>
+        <label class="reason"><input type="radio" name="reason" value="Missing a feature I need"><span data-t="r_feature">Missing a feature I need</span></label>
+        <label class="reason"><input type="radio" name="reason" value="Hard to use"><span data-t="r_hard">Hard to use</span></label>
+        <label class="reason"><input type="radio" name="reason" value="I found a better app"><span data-t="r_better">I found a better app</span></label>
+        <label class="reason"><input type="radio" name="reason" value="I only needed it once"><span data-t="r_once">I only needed it once</span></label>
+        <label class="reason"><input type="radio" name="reason" value="Other"><span data-t="r_other">Other</span></label>
+      </fieldset>
+
+      <label class="comment-label" for="comment" data-t="comment">What should we improve? (optional)</label>
+      <textarea id="comment" name="comment" rows="3" maxlength="2000"></textarea>
+
+      <button class="btn" type="submit" id="send" disabled data-t="send">Send</button>
+      <p class="form-error" id="form-error" role="alert" hidden data-t="error">Couldn't send your answer. Please check your connection and try again.</p>
+    </form>
+
+    <div class="thanks" id="thanks" hidden tabindex="-1">
+      <h2 data-t="thanks_title">Thank you!</h2>
+      <p data-t="thanks_text">Your answer helps us make Alarm Timer better.</p>
+    </div>
+
+    <p class="bye-links">
+      <a id="reinstall" href="https://chromewebstore.google.com/detail/alarm-timer/lhapohoocelickkamkalklieeoeojbdi" data-t="reinstall">Removed by mistake? Install Alarm Timer again</a>
+    </p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
