@@ -24,6 +24,7 @@
       r_once: "Нужно было только один раз",
       r_other: "Другое",
       comment: "Что нам улучшить? (необязательно)",
+      comment_feature: "Какой функции не хватило? (необязательно)",
       send: "Отправить",
       error: "Не удалось отправить ответ. Проверьте интернет и попробуйте ещё раз.",
       thanks_title: "Спасибо!",
@@ -95,7 +96,16 @@
       });
   }
 
+  // "Missing a feature" alone tells us nothing: ask which one.
+  var EN_COMMENT = { comment: "What should we improve? (optional)", comment_feature: "Which feature were you missing? (optional)" };
+  var commentLabel = document.querySelector(".comment-label");
+  function updateCommentLabel() {
+    var key = chosenReason() === "Missing a feature I need" ? "comment_feature" : "comment";
+    commentLabel.textContent = (TEXT[ui] && TEXT[ui][key]) || EN_COMMENT[key];
+  }
+
   translate();
+  form.addEventListener("change", updateCommentLabel);
   form.addEventListener("change", updateButton);
   comment.addEventListener("input", updateButton);
   form.addEventListener("submit", submit);
